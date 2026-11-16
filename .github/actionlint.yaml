@@ -9,3 +9,10 @@ paths:
   .github/workflows/test.yml:
     ignore:
       - 'specifying action "\$/" in invalid format because ref is missing'
+
+self-hosted-runner:
+  # GitHub-hosted runner labels not (yet) known to actionlint.
+  # Remove once actionlint supports them natively.
+  # https://github.com/rhysd/actionlint/pull/743
+  labels:
+    - ubuntu-26.04
