@@ -254,12 +254,12 @@ jobs:
           # Safeguard that explicitly enabling/disabling the debug option doesn't break anything.
           - name: "Debug off, valid XML"
             pattern: tests/fixtures/valid-basic.xml
-            debug: false
+            debug-info: false
             expected: "success"
 
           - name: "Debug on, invalid XML"
             pattern: ./tests/*/some-valid-basic/*.xml
-            debug: true
+            debug-info: true
             expected: "fail"
 
     steps:
@@ -277,7 +277,7 @@ jobs:
           xsd-file: ${{ matrix.xsd-file }}
           xsd-url: ${{ matrix.xsd-url }}
           show-in-pr: ${{ matrix.show-in-pr }}
-          debug: ${{ matrix.debug }}
+          debug-info: ${{ matrix.debug-info }}
 
       - name: "Check the result of a successful test against expectation"
         if: ${{ steps.xmllint-validate.outcome == 'success' }}

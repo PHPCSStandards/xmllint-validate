@@ -26,7 +26,7 @@ inputs:
   show-in-pr:
     description: 'Show any errors from xmllint inline in PRs ?'
     required: false
-  debug:
+  debug-info:
     description: 'Whether to show verbose output for debugging the action'
     required: false
 
@@ -43,7 +43,7 @@ runs:
 
     - name: 'Set debug mode'
       env:
-        DEBUG_INPUT: ${{ inputs.debug }}
+        DEBUG_INPUT: ${{ inputs.debug-info }}
       shell: bash
       run: |
         # Determine debug mode.
