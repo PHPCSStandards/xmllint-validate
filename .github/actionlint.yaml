@@ -1,0 +1,11 @@
+# Actionlint configuration.
+#
+# https://github.com/rhysd/actionlint/blob/main/docs/config.md
+
+paths:
+  # actionlint does not yet recognize GitHub's self-repository action syntax.
+  # This rule can be removed once Actionlint has been updated.
+  # Ref: https://github.com/rhysd/actionlint/issues/711
+  .github/workflows/test.yml:
+    ignore:
+      - 'specifying action "\$/" in invalid format because ref is missing'
