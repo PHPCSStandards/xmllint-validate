@@ -34,6 +34,7 @@ runs:
   using: "composite"
   steps:
     - name: 'Validate pattern input'
+      id: valid_pattern
       if: ${{ ! inputs.pattern }}
       shell: bash
       run: |
@@ -42,6 +43,7 @@ runs:
         exit 1
 
     - name: 'Set debug mode'
+      id: set_debug_mode
       env:
         DEBUG_INPUT: ${{ inputs.debug }}
       shell: bash
@@ -78,6 +80,7 @@ runs:
         fi
 
     - name: 'Notify about precedence'
+      id: check_precedence_conflict
       if: ${{ inputs.xsd-file && inputs.xsd-url }}
       shell: bash
       # yamllint disable rule:line-length
@@ -86,6 +89,7 @@ runs:
         # yamllint enable rule:line-length
 
     - name: 'Set local file name'
+      id: set_local_filename
       if: ${{ ! inputs.xsd-file && inputs.xsd-url }}
       shell: bash
       run: |
@@ -134,6 +138,7 @@ runs:
     # This should not be blocking for this action, so ignore any errors from this step.
     # Ref: https://github.com/dotnet/core/issues/4167
     - name: 'Update the available packages list'
+      id: update_package_list
       continue-on-error: true
       shell: bash
       run: |
@@ -145,6 +150,7 @@ runs:
         fi
 
     - name: 'Install xmllint'
+      id: install_xmllint
       shell: bash
       run: |
         # Install xmllint.
@@ -159,10 +165,12 @@ runs:
     # Show XML violations inline in the file diff.
     # @link https://github.com/marketplace/actions/xmllint-problem-matcher
     - name: 'Enable showing XML issues inline'
+      id: enable_annotations
       if: ${{ inputs.show-in-pr != 'false' }}
       uses: korelstar/xmllint-problem-matcher@dd2ad21bd8a2de0187cb621419537f345e7e509c # v1.3.0
 
     - name: 'List files'
+      id: debug_list_files
       if: ${{ inputs.debug }}
       env:
         GLOB_PATTERN: ${{ inputs.pattern }}
@@ -172,6 +180,7 @@ runs:
         ls -ah $GLOB_PATTERN
 
     - name: 'Validate for well-formedness'
+      id: validate_xml
       if: ${{ ! inputs.xsd-file && ! inputs.xsd-url }}
       env:
         GLOB_PATTERN: ${{ inputs.pattern }}
@@ -179,6 +188,7 @@ runs:
       run: xmllint --noout $GLOB_PATTERN
 
     - name: 'Validate against local schema'
+      id: validate_local_xsd
       if: ${{ inputs.xsd-file }}
       env:
         GLOB_PATTERN: ${{ inputs.pattern }}
@@ -187,6 +197,7 @@ runs:
       run: xmllint --noout --schema "$XSD_FILE" $GLOB_PATTERN
 
     - name: 'Validate against downloaded remote schema'
+      id: validate_remote_xsd
       if: ${{ ! inputs.xsd-file && inputs.xsd-url }}
       env:
         GLOB_PATTERN: ${{ inputs.pattern }}
@@ -194,6 +205,7 @@ runs:
       run: xmllint --noout --schema ${{ env.DOWNLOADED_XSD_FILE }} $GLOB_PATTERN
 
     - name: 'Clean up downloaded file'
+      id: clean_up
       if: ${{ ! inputs.xsd-file && inputs.xsd-url }}
       shell: bash
       run: rm -f ${{ env.DOWNLOADED_XSD_FILE }}
