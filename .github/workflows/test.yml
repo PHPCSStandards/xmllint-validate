@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
 
       - name: Validate XSD file
-        uses: ./
+        uses: $/
         with:
           pattern: ${{ matrix.pattern }}
           xsd-url: https://www.w3.org/2012/04/XMLSchema.xsd
@@ -271,7 +271,7 @@ jobs:
       - name: Run the test
         id: xmllint-validate
         continue-on-error: true
-        uses: ./
+        uses: $/
         with:
           pattern: ${{ matrix.pattern }}
           xsd-file: ${{ matrix.xsd-file }}
